@@ -31,6 +31,32 @@ def test_invalid_durations_rejected(duration):
     assert not check(duration=duration).available
 
 
+# AC2 + AC6 — regression for Issue #2 (121-minute request)
+def test_121_minutes_rejected_with_clear_message():
+    r = check(duration=121)
+    assert r.available is False
+    assert "121 minutes" in r.message
+    assert "Maximum booking length is 120 minutes" in r.message
+
+
+def test_120_minutes_boundary_still_accepted():
+    r = check(duration=120)
+    assert r.available is True
+    assert "15:00-17:00" in r.message
+
+
+def test_zero_minutes_message_explains_minimum():
+    r = check(duration=0)
+    assert r.available is False
+    assert "at least 1 minute" in r.message
+
+
+def test_non_integer_duration_rejected():
+    r = check(duration=60.5)
+    assert r.available is False
+    assert "whole number of minutes" in r.message
+
+
 # AC3
 def test_overlap_unavailable():
     r = check(start=BASE_DAY.replace(hour=9, minute=30))
