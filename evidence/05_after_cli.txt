@@ -1,0 +1,13 @@
+$ python -m smart_campus.cli A-101 2030-01-15T15:00 0
+UNAVAILABLE: Invalid duration: 0 minutes. Duration must be at least 1 minute.
+$ python -m smart_campus.cli A-101 2030-01-15T15:00 120
+AVAILABLE: Room A-101 is available 15:00-17:00.
+$ python -m smart_campus.cli A-101 2030-01-15T15:00 121
+UNAVAILABLE: Invalid duration: 121 minutes. Maximum booking length is 120 minutes; please choose 120 minutes or less.
+$ python -m smart_campus.cli A-101 2030-01-15T09:30 30
+UNAVAILABLE: Room A-101 is unavailable: overlaps booking 09:00-10:00.
+$ python -m smart_campus.cli C-303 2030-01-15T15:00 60
+UNAVAILABLE: Room C-303 is blocked and cannot be booked.
+$ python -m smart_campus.cli A-101 2030-01-15T10:00 60
+AVAILABLE: Room A-101 is available 10:00-11:00.
+Invalid input: use ROOM YYYY-MM-DDTHH:MM DURATION_MIN (whole minutes).

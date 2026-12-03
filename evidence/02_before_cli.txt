@@ -1,0 +1,6 @@
+$ python -m smart_campus.cli A-101 2030-01-15T15:00 0
+UNAVAILABLE: Invalid duration.
+$ python -m smart_campus.cli A-101 2030-01-15T15:00 120
+AVAILABLE: Room A-101 is available 15:00-17:00.
+$ python -m smart_campus.cli A-101 2030-01-15T15:00 121
+UNAVAILABLE: Invalid duration.
