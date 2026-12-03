@@ -45,9 +45,20 @@ def check_availability(
     now = now or datetime.now()
 
     if not isinstance(duration_minutes, int) or isinstance(duration_minutes, bool):
-        return Result(False, "Invalid duration.")
-    if duration_minutes <= 0 or duration_minutes > MAX_DURATION_MINUTES:
-        return Result(False, "Invalid duration.")
+        return Result(False, "Invalid duration: enter a whole number of minutes.")
+    if duration_minutes <= 0:
+        return Result(
+            False,
+            f"Invalid duration: {duration_minutes} minutes. "
+            f"Duration must be at least 1 minute.",
+        )
+    if duration_minutes > MAX_DURATION_MINUTES:
+        return Result(
+            False,
+            f"Invalid duration: {duration_minutes} minutes. "
+            f"Maximum booking length is {MAX_DURATION_MINUTES} minutes; "
+            f"please choose {MAX_DURATION_MINUTES} minutes or less.",
+        )
     if start <= now:
         return Result(False, "Start time must be in the future.")
     if room in set(blocked_rooms):
