@@ -57,6 +57,21 @@ def test_non_integer_duration_rejected():
     assert "whole number of minutes" in r.message
 
 
+def test_invalid_duration_reported_before_past_start():
+    # Review comment 2: duration is checked first, so the user fixes it first
+    r = check(start=NOW - timedelta(minutes=1), duration=121)
+    assert r.available is False
+    assert "121 minutes" in r.message
+
+
+def test_cli_non_integer_duration_message(capsys):
+    # Review comment 3: CLI rejects 60.5 before calling the checker
+    from smart_campus.cli import main
+    code = main(["A-101", "2030-01-15T15:00", "60.5"])
+    assert code == 2
+    assert "whole minutes" in capsys.readouterr().out
+
+
 # AC3
 def test_overlap_unavailable():
     r = check(start=BASE_DAY.replace(hour=9, minute=30))

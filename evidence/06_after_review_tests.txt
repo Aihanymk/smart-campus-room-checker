@@ -1,0 +1,21 @@
+collecting ... collected 17 items
+
+tests/test_checker.py::test_start_in_past_rejected PASSED                [  5%]
+tests/test_checker.py::test_valid_durations_accepted[1] PASSED           [ 11%]
+tests/test_checker.py::test_valid_durations_accepted[60] PASSED          [ 17%]
+tests/test_checker.py::test_valid_durations_accepted[120] PASSED         [ 23%]
+tests/test_checker.py::test_invalid_durations_rejected[0] PASSED         [ 29%]
+tests/test_checker.py::test_invalid_durations_rejected[-5] PASSED        [ 35%]
+tests/test_checker.py::test_invalid_durations_rejected[121] PASSED       [ 41%]
+tests/test_checker.py::test_121_minutes_rejected_with_clear_message PASSED [ 47%]
+tests/test_checker.py::test_120_minutes_boundary_still_accepted PASSED   [ 52%]
+tests/test_checker.py::test_zero_minutes_message_explains_minimum PASSED [ 58%]
+tests/test_checker.py::test_non_integer_duration_rejected PASSED         [ 64%]
+tests/test_checker.py::test_invalid_duration_reported_before_past_start PASSED [ 70%]
+tests/test_checker.py::test_cli_non_integer_duration_message PASSED      [ 76%]
+tests/test_checker.py::test_overlap_unavailable PASSED                   [ 82%]
+tests/test_checker.py::test_adjacent_intervals_available PASSED          [ 88%]
+tests/test_checker.py::test_blocked_room_unavailable PASSED              [ 94%]
+tests/test_checker.py::test_bookings_unchanged PASSED                    [100%]
+
+============================== 17 passed in 0.03s ==============================

@@ -46,17 +46,14 @@ def check_availability(
 
     if not isinstance(duration_minutes, int) or isinstance(duration_minutes, bool):
         return Result(False, "Invalid duration: enter a whole number of minutes.")
+    # Order of checks: duration first, then start time, room, overlaps.
+    prefix = f"Invalid duration: {duration_minutes} minutes. "
     if duration_minutes <= 0:
-        return Result(
-            False,
-            f"Invalid duration: {duration_minutes} minutes. "
-            f"Duration must be at least 1 minute.",
-        )
+        return Result(False, prefix + "Duration must be at least 1 minute.")
     if duration_minutes > MAX_DURATION_MINUTES:
         return Result(
             False,
-            f"Invalid duration: {duration_minutes} minutes. "
-            f"Maximum booking length is {MAX_DURATION_MINUTES} minutes; "
+            prefix + f"Maximum booking length is {MAX_DURATION_MINUTES} minutes; "
             f"please choose {MAX_DURATION_MINUTES} minutes or less.",
         )
     if start <= now:
